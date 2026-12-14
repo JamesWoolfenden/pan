@@ -29,7 +29,7 @@ repos:
         args: [--fix]
       - id: ruff-format
   - repo: https://github.com/jameswoolfenden/ghat
-    rev: v0.1.46
+    rev: 1c452cbb3272b85ea33c9990e6708305ccaf9d38 # v0.1.64
     hooks:
       - id: ghat-go
         name: ghat
