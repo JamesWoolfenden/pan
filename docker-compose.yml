@@ -4,6 +4,8 @@
 # with no port-forwarding and no public exposure. See README.md "Deploying elsewhere".
 services:
   tailscale:
+    # Deliberately floats on :stable so the sidecar takes Tailscale security fixes without a manual bump.
+    # holden:ignore:HLD_DC_001
     image: tailscale/tailscale:stable
     hostname: pan
     environment:
@@ -22,6 +24,9 @@ services:
       # Mounted as a directory, not a single file - Tailscale watches the directory for changes
       # to pick up edits, which doesn't work reliably against a single-file bind mount.
       - ./tailscale-config:/config
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
     restart: unless-stopped
 
   pan:
@@ -47,4 +52,7 @@ services:
       # in .env must then be set to /music (the path as pan sees it inside the container) -
       # these are deliberately two different variables, see README.
       - ${NAS_MUSIC_PATH}:/music:ro
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
     restart: unless-stopped
