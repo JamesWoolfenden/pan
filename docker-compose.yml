@@ -43,7 +43,8 @@ services:
     # Plain HTTP on the LAN means Basic Auth credentials aren't encrypted there - set
     # PAN_AUTH_USER/PAN_AUTH_PASSWORD in .env (required - pan answers 503 without them).
     ports:
-      - "8080:8000"
+      # Bound to the NAS LAN address, not all interfaces. If the NAS gets a new IP, change it here.
+      - "192.168.5.116:8080:8000"
     env_file:
       - .env
     volumes:
