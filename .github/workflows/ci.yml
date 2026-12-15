@@ -36,6 +36,9 @@ jobs:
         run: uv run pytest
 
   docker:
+    # Pushes the image, so it must not restore from an Actions cache entry written by a
+    # lower-trust run.
+    cache-mode: none
     runs-on: ubuntu-latest
     timeout-minutes: 10
     needs: test
