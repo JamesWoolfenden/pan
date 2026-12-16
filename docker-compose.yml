@@ -29,6 +29,14 @@ services:
     pids_limit: 200
     # Generous: the sidecar needs well under 200 MB; this only stops a runaway from taking the NAS.
     mem_limit: 512m
+    # Cheap: the CLI asks the local daemon over its socket. Only flags the container unhealthy;
+    # restart: unless-stopped does not act on health, so this changes no behaviour.
+    healthcheck:
+      test: ["CMD", "tailscale", "status"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     restart: unless-stopped
 
   pan:
@@ -60,4 +68,13 @@ services:
     pids_limit: 200
     # Generous cap for ffmpeg/audio analysis on a RAM-expanded NAS; raise it if pan is ever OOM-killed.
     mem_limit: 4g
+    # /version is exempt from the auth gate and returns a static dict: no database, no Plex call,
+    # no library access. The image has no curl, so this uses its Python. Only flags the container
+    # unhealthy; restart: unless-stopped does not act on health, so this changes no behaviour.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/version', timeout=5)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     restart: unless-stopped
