@@ -27,6 +27,8 @@ services:
     security_opt:
       - no-new-privileges:true
     pids_limit: 200
+    # Generous: the sidecar needs well under 200 MB; this only stops a runaway from taking the NAS.
+    mem_limit: 512m
     restart: unless-stopped
 
   pan:
@@ -56,4 +58,6 @@ services:
     security_opt:
       - no-new-privileges:true
     pids_limit: 200
+    # Generous cap for ffmpeg/audio analysis on a RAM-expanded NAS; raise it if pan is ever OOM-killed.
+    mem_limit: 4g
     restart: unless-stopped
