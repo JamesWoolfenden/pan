@@ -6,6 +6,8 @@ services:
   tailscale:
     # Deliberately floats on :stable so the sidecar takes Tailscale security fixes without a manual bump.
     # holden:ignore:HLD_DC_001
+    # holden:ignore:HLD_DC_013 not yet tried on the NAS: tailscaled writes state and sockets, so it needs tmpfs mounts first
+    # holden:ignore:HLD_DC_014 not yet tried on the NAS: the sidecar needs some capabilities back, to be found by testing
     image: tailscale/tailscale:stable
     hostname: pan
     environment:
@@ -47,6 +49,8 @@ services:
     # `make deploy TAG=<older sha>`.
     # holden:ignore:HLD_DC_001
     # holden:ignore:HLD_DC_007
+    # holden:ignore:HLD_DC_013 not yet tried on the NAS: pan writes outside pan.db (Python cache, /tmp), so it needs tmpfs mounts first
+    # holden:ignore:HLD_DC_014 not yet tried on the NAS: likely fine for a non-root service, to be tested before enforcing
     image: ghcr.io/jameswoolfenden/pan:latest
     # Own network namespace, published on the NAS's LAN port 8080 (plain HTTP). The tailscale
     # sidecar reaches it by service name (tailscale-config/serve.json proxies to http://pan:8000).
